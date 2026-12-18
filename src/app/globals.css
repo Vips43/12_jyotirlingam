@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @plugin "daisyui";
+@import "lenis/dist/lenis.css";
 
 :root {
   --background: #ffffff;
@@ -24,4 +25,30 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+@layer components {
+  .h1 {
+    @apply text-5xl md:text-5xl font-bold mb-4;
+  }
+
+  .h2 {
+    @apply text-4xl font-bold mb-4;
+  }
+
+  .h3 {
+    @apply text-3xl font-bold mb-3;
+  }
+
+  .h4 {
+    @apply text-2xl font-semibold mb-3;
+  }
+
+  .h5 {
+    @apply text-lg font-semibold mb-2;
+  }
+
+  .h6 {
+    @apply text-base font-semibold mb-1;
+  }
 }
