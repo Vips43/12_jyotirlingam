@@ -1,14 +1,34 @@
 "use client";
 
-import Accommodation from "@/components/jyotirling/Accommodation";
-import Locations from "@/components/jyotirling/Locations";
-import SeasonalInfo from "@/components/jyotirling/SeasonalInfo";
-import TempleInfo from "@/components/jyotirling/TempleInfo";
-import TirthAndFestival from "@/components/jyotirling/TirthAndFestival";
-import TravelGuide from "@/components/jyotirling/TravelGuide";
+import dynamic from "next/dynamic";
+import Image from "next/image";
 import TempleSkeleton from "@/components/TempleSkeleton";
 import { useGetJyotirlingas } from "@/hooks/jyotirling.hook";
-import Image from "next/image";
+
+const Locations = dynamic(() => import("@/components/jyotirling/Locations"), {
+  loading: () => <div className="skeleton h-32 w-full rounded-box" />,
+});
+const SeasonalInfo = dynamic(
+  () => import("@/components/jyotirling/SeasonalInfo"),
+  {
+    loading: () => <div className="skeleton h-32 w-full rounded-box" />,
+  },
+);
+const TempleInfo = dynamic(() => import("@/components/jyotirling/TempleInfo"), {
+  loading: () => <div className="skeleton h-48 w-full rounded-box" />,
+});
+const Accommodation = dynamic(
+  () => import("@/components/jyotirling/Accommodation"),
+  {
+    loading: () => <div className="skeleton h-48 w-full rounded-box" />,
+  },
+);
+const TirthAndFestival = dynamic(
+  () => import("@/components/jyotirling/TirthAndFestival"),
+  {
+    loading: () => <div className="skeleton h-48 w-full rounded-box" />,
+  },
+);
 
 export default function TempleDetails({ slug }) {
   const { data, isPending, isError, error } = useGetJyotirlingas();
@@ -17,45 +37,39 @@ export default function TempleDetails({ slug }) {
     return <p className="text-error p-4">Error: {error.message}</p>;
   }
 
-  // Keep undefined when not found (do NOT use `|| {}`, because `{}` is truthy)
   const linga = data?.find((d) => d.slug === slug);
 
   return (
-    <div className="container mx-auto p-4 ">
-      {isError ? (
-        <div className="rounded-box bg-red-400/40 border border-dashed border-red-300 p-6 text-red-400 text-center text-sm opacity-70">
-          {error.message}
-        </div>
-      ) : isPending ? (
+    <div className="container mx-auto p-4 space-y-6">
+      {isPending ? (
         <TempleSkeleton />
       ) : !linga ? (
         <p className="p-4">Temple not found.</p>
       ) : (
-        <div className="space-y-2">
-          <Image
-            src={linga?.heroImg?.[0]}
-            alt={linga?.name}
-            width={300}
-            height={200}
-            priority
-            quality={[100, 75]}
-            sizes="100vw"
-            className="w-full h-[50dvh] object-contain"
-          />
-          <h2 className="h3 my-5 ">{linga.name}</h2>
+        <div className="space-y-6">
+          {linga?.heroImg?.[0] && (
+            <div className="relative w-full h-[50dvh] rounded-box overflow-hidden bg-base-200">
+              <Image
+                src={linga.heroImg[0]}
+                alt={linga.name}
+                fill
+                priority
+                quality={75}
+                sizes="(max-width: 768px) 100vw, 70vw"
+                className="object-contain"
+              />
+            </div>
+          )}
 
-          <TempleInfo linga={linga || {}} id={linga._id} />
+          <h2 className="h2">{linga.name}</h2>
+
           <Locations location={linga?.location || {}} id={linga._id} />
-          <SeasonalInfo season={linga?.season || {}} id={linga._id} />
-          <TravelGuide travelPlan={linga?.travelPlan || {}} id={linga._id} />
-          <Accommodation acc={linga?.accommodation || {}} id={linga._id} />
-          <TirthAndFestival
-            acc={linga?.tirthAndFestival || {}}
-            id={linga._id}
-          />
+          <TirthAndFestival data={linga || {}} id={linga._id} />
+          <SeasonalInfo season={linga?.season} id={linga._id} />
+          <TempleInfo linga={linga} />
+          <Accommodation acc={linga?.accommodation} id={linga._id} />
         </div>
       )}
-      
     </div>
   );
 }

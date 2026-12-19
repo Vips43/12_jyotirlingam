@@ -6,7 +6,7 @@ import React from "react";
 
 function Cards({ data, isPending }) {
   return (
-    <div>
+    <div className="px-5">
       <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,15rem),1fr))] gap-2">
         {isPending ? (
           <div className="col-span-full flex justify-center py-10">

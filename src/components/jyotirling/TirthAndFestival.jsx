@@ -4,17 +4,18 @@ import { useGetTirthAndFestival } from "@/hooks/jyotirling.hook";
 import FetchBtn from "../FetchBtn";
 import { dateFormater } from "@/utils/helperFns";
 
-function TirthAndFestival({ acc, id }) {
+function TirthAndFestival({ data, id }) {
+  const tirthAndFestival = data?.tirthAndFestival || {};
   const {
     festivals = [],
     nearby_tirths = [],
     modelUsed,
     updatedAt,
-  } = acc || {};
+  } = tirthAndFestival || {};
 
   const { mutate, isPending, isError } = useGetTirthAndFestival();
-  const hasData = festivals.length > 0 || nearby_tirths.length > 0;
-
+  const hasData = festivals?.length > 0 || nearby_tirths?.length > 0;
+  console.log(tirthAndFestival);
   return (
     <section className="card bg-base-200 border border-base-300 shadow-sm">
       <div className="card-body p-4 sm:p-6 gap-5">
@@ -52,7 +53,7 @@ function TirthAndFestival({ acc, id }) {
                   </span>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
                   {festivals.map((fest, idx) => (
                     <div
                       key={`${fest.name}-${idx}`}
